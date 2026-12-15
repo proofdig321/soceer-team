@@ -7,6 +7,7 @@ import Img from '@/ui/img'
 import Year from '@/ui/year'
 import ElementHeight from '@/ui/element-height'
 import TeamTheme from '@/ui/team-theme'
+import MobileNav from './mobile-nav'
 
 const STARS_LOGO_REF = 'image-4b032d9ebd368d50b7d0a808aaa020dd0438dd61-640x154-webp'
 
@@ -41,11 +42,11 @@ export default async function StarsLayout({ children }: { children: React.ReactN
 				role="banner"
 				className="layout-header bg-forest-mid/95 sticky top-0 z-10 backdrop-blur-md border-b border-white/10"
 			>
-				<div className="section py-3 flex items-center gap-8">
+				<div className="section py-3 flex items-center gap-8 relative">
 					<Link href="/stars" className="logo inline-block -my-2 h-[2lh]">
 						<Img image={logoImg} width={160} className="h-full w-auto object-contain" alt="Unami Stars" />
 					</Link>
-					<nav className="flex items-center gap-x-6 gap-y-2">
+					<nav className="hidden md:flex items-center gap-x-6 gap-y-2">
 						{header?.items?.map((item: any, i: number) => (
 							<Link
 								key={i}
@@ -56,6 +57,14 @@ export default async function StarsLayout({ children }: { children: React.ReactN
 							</Link>
 						))}
 					</nav>
+					<div className="ml-auto md:hidden">
+						<MobileNav
+							items={header?.items?.map((item: any) => ({
+								label: item.label,
+								href: item.internal?.slug ?? item.external ?? '#',
+							})) ?? []}
+						/>
+					</div>
 				</div>
 			</ElementHeight>
 
