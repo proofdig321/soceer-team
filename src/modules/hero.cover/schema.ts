@@ -52,6 +52,13 @@ export default defineModule({
 			group: 'content',
 		}),
 		defineField({
+			name: 'videoUrl',
+			title: 'Background video URL (mp4)',
+			type: 'url',
+			group: 'image',
+			description: 'Optional. Direct .mp4 URL — autoplay, muted, loop. Keep under 5MB. Image below used as fallback.',
+		}),
+		defineField({
 			name: 'image',
 			type: 'image',
 			options: {

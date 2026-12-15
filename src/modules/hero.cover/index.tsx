@@ -7,19 +7,24 @@ import CTAList from '@/ui/cta-list'
 import Eyebrow from '@/ui/eyebrow'
 import Img, { Source } from '@/ui/img'
 
+type Props = HeroCover & { videoUrl?: string }
+
 export default function ({
 	eyebrow,
 	content = [],
 	ctas,
 	image,
+	videoUrl,
 	textAlign: ta = 'center',
-	verticalAlign: va = 'center',
+	verticalAlign: va = 'bottom',
 	...props
-}: HeroCover) {
+}: Props) {
 	const textAlign = stegaClean(ta)
 	const verticalAlign = stegaClean(va)
+	const url = stegaClean(videoUrl)
 	const opacity = Number(stegaClean(image?.opacity)) ?? 1
 	const hasImage = !!image?.asset
+	const hasVideo = !!url
 
 	return (
 		<Module
@@ -35,12 +40,27 @@ export default function ({
 					'justify-center text-center': textAlign === 'center',
 					'justify-end text-right': textAlign === 'right',
 				},
-				!hasImage && 'bg-forest text-white',
+				!hasImage && !hasVideo && 'bg-forest text-white',
 			)}
 			{...props}
 		>
+			{/* Video background */}
+			{hasVideo && (
+				<video
+					className="pointer-events-none absolute inset-0 size-full object-cover motion-reduce:hidden"
+					autoPlay
+					muted
+					loop
+					playsInline
+					aria-hidden
+				>
+					<source src={url} type="video/mp4" />
+				</video>
+			)}
+
+			{/* Image background (fallback when video present, primary when not) */}
 			{hasImage && (
-				<picture className="contents">
+				<picture className={cn('contents', hasVideo && 'motion-safe:hidden')}>
 					<Source image={image.mobile} width={1000} />
 					<Img
 						image={image}
@@ -53,16 +73,15 @@ export default function ({
 				</picture>
 			)}
 
-			{/* gradient overlay for readability */}
-			{hasImage && (
+			{/* Gradient overlay */}
+			{(hasImage || hasVideo) && (
 				<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/40 to-transparent" />
 			)}
 
 			<div
 				className={cn(
 					'section relative z-1',
-					hasImage || 'text-white',
-					hasImage && opacity > 0.3 && 'text-white',
+					(hasImage || hasVideo) ? 'text-white' : 'text-white',
 				)}
 			>
 				<header
