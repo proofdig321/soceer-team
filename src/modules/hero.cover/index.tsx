@@ -108,20 +108,7 @@ export default function ({
 								),
 							},
 							types: {
-								image: ({ value }) => (
-									<figure>
-										<Img
-											className={cn('w-full', {
-												'mr-auto': textAlign === 'left',
-												'mx-auto': textAlign === 'center',
-												'ml-auto': textAlign === 'right',
-											})}
-											image={value}
-											width={1000}
-											alt={value.alt ?? ''}
-										/>
-									</figure>
-								),
+								image: () => null,
 								'custom-html': ({ value }) => <CustomHTML {...value} />,
 							},
 						}}
