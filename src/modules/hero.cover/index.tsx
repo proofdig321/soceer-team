@@ -29,12 +29,7 @@ export default function ({
 	return (
 		<Module
 			className={cn(
-				'relative grid min-h-[90svh]',
-				{
-					'items-start': verticalAlign === 'top',
-					'items-center': verticalAlign === 'center',
-					'items-end': verticalAlign === 'bottom',
-				},
+				'relative grid grid-rows-[1fr] min-h-[90svh]',
 				{
 					'justify-start text-left': textAlign === 'left',
 					'justify-center text-center': textAlign === 'center',
@@ -80,8 +75,12 @@ export default function ({
 
 			<div
 				className={cn(
-					'section relative z-1',
-					(hasImage || hasVideo) ? 'text-white' : 'text-white',
+					'section relative z-1 text-white',
+					{
+						'self-start pt-16': verticalAlign === 'top',
+						'self-center': verticalAlign === 'center',
+						'self-end pb-8': verticalAlign === 'bottom',
+					},
 				)}
 			>
 				<header
