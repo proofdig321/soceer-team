@@ -38,5 +38,5 @@ export default function ({
 	if (type === 'external' && external)
 		return <NextLink href={stegaClean(external)} {...linkProps} />
 
-	return <span {...linkProps} />
+	return null
 }
