@@ -16,6 +16,16 @@ export const HERO_COVER_QUERY = groq`
 					metadata
 				}
 			}
+		},
+		content[]{
+			...,
+			_type == 'image' => {
+				...,
+				asset->{
+					...,
+					metadata
+				}
+			}
 		}
 	}
 `

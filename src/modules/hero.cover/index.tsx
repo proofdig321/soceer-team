@@ -13,7 +13,7 @@ export default function ({
 	eyebrow,
 	content = [],
 	ctas,
-	image,
+	image: imageProp,
 	videoUrl,
 	textAlign: ta = 'center',
 	verticalAlign: va = 'bottom',
@@ -22,9 +22,17 @@ export default function ({
 	const textAlign = stegaClean(ta)
 	const verticalAlign = stegaClean(va)
 	const url = stegaClean(videoUrl)
+
+	// Use the dedicated image field, or fall back to the first image block in content
+	const contentImage = content.find((b: any) => b._type === 'image') as any
+	const image = imageProp?.asset ? imageProp : (contentImage ?? imageProp)
+
 	const opacity = Number(stegaClean(image?.opacity)) ?? 1
-	const hasImage = !!image?.asset
+	const hasImage = !!(image as any)?.asset
 	const hasVideo = !!url
+
+	// Text-only content blocks (strip image blocks — they are used as background)
+	const textContent = content.filter((b: any) => b._type !== 'image')
 
 	return (
 		<Module
@@ -53,16 +61,16 @@ export default function ({
 				</video>
 			)}
 
-			{/* Image background (fallback when video present, primary when not) */}
+			{/* Image background */}
 			{hasImage && (
 				<picture className={cn('contents', hasVideo && 'motion-safe:hidden')}>
-					<Source image={image.mobile} width={1000} />
+					<Source image={(image as any).mobile} width={1000} />
 					<Img
 						image={image}
 						width={1920}
 						className="pointer-events-none absolute inset-0 size-full object-cover"
 						style={{ opacity }}
-						alt={image?.alt ?? ''}
+						alt={(image as any)?.alt ?? ''}
 						draggable={false}
 					/>
 				</picture>
@@ -91,13 +99,10 @@ export default function ({
 					)}
 				>
 					{eyebrow && (
-						<Eyebrow
-							value={eyebrow}
-							className="text-gold mb-4"
-						/>
+						<Eyebrow value={eyebrow} className="text-gold mb-4" />
 					)}
 					<PortableText
-						value={content}
+						value={textContent}
 						components={{
 							block: {
 								h1: ({ children }) => (
@@ -108,7 +113,6 @@ export default function ({
 								),
 							},
 							types: {
-								image: () => null,
 								'custom-html': ({ value }) => <CustomHTML {...value} />,
 							},
 						}}
